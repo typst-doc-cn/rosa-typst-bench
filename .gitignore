@@ -1,0 +1,8 @@
+# Environment
+.env
+
+# Harbor
+jobs/
+
+# Misc
+.DS_Store
