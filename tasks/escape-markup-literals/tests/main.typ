@@ -1,0 +1,1 @@
+On launch day the \#release post trended, and questions poured in at support\@asobisoft.dev. Early birds pay \$5 instead of \$19. Configs now use snake_case, jitter lives in the interval [0, 1), and the default tolerance is epsilon = 1e-6. The patch is \*tiny\*, there are \_zero\_ regressions, and yes, 6 \* 7 = 42.
