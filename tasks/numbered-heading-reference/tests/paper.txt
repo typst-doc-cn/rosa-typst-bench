@@ -1,0 +1,37 @@
+On the Thaumic Kinetics of Self-Stirring Cauldrons
+
+1 Introduction
+
+Despite three centuries of practice, potionry still lacks a reproducible
+account of agitation. Practitioners continue to report stirring cadence in
+incompatible units, from three moonwise turns to until it smells purple.
+This paper proposes a minimal kinetic model. Section 2 fixes units and
+notation, Section 3 reports measurements on a standard draught, and Section 4
+discusses implications for examination practice.
+
+2 Units and Notation
+
+2.1 The stir as base unit
+
+We adopt the stir (st) as the base unit of agitation, defined as one full
+circular pass of a standard glass rod along the inner wall of a size-3 pewter
+cauldron. All quantities below are expressed in this unit.
+
+2.2 Cadence and direction
+
+Clockwise cadence is measured in stirs per minute (st/min). The definition in
+Section 2.1 extends to counter-clockwise agitation as negative cadence, and
+the combined magnitude is called the swirl.
+
+3 Measurements on a Standard Draught
+
+Following the protocol of Section 2.2, we measured the activation kinetics of
+a standard Babbling Elixir across three cauldron sizes. In every trial the
+swirl rose monotonically until the first syllable was uttered, in agreement
+with the framework of Section 2.
+
+4 Conclusion
+
+Self-stirring is a measurable, reproducible phenomenon once units are fixed.
+Future work will extend the model of Section 2 to unattended cauldrons and to
+cauldrons of mixed lineage.

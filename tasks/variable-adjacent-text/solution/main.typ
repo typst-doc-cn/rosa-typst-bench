@@ -1,0 +1,1 @@
+It weighs #weight;kg.
