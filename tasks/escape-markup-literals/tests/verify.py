@@ -42,7 +42,16 @@ def normalize_tree(value):
     if isinstance(value, dict):
         if value.get("func") == "styled" and "child" in value:
             return normalize_tree(value["child"])
-        return {key: normalize_tree(item) for key, item in value.items()}
+        normalized = {key: normalize_tree(item) for key, item in value.items()}
+        if normalized.get("func") == "sequence":
+            children = []
+            for child in normalized.get("children", []):
+                if isinstance(child, dict) and child.get("func") == "sequence":
+                    children.extend(child.get("children", []))
+                else:
+                    children.append(child)
+            normalized["children"] = children
+        return normalized
     if isinstance(value, list):
         return [
             normalize_tree(item)
