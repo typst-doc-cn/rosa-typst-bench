@@ -5,27 +5,27 @@ We build formulas from atoms $p, q, r, dots$ using $not$, $and$, $or$, $arrow.r$
 Each connective has an introduction rule, which concludes a formula with that connective as its main symbol, and an elimination rule, which consumes one. For conjunction and disjunction:
 
 $
-frac(phi quad psi, phi and psi) thin and "I" wide frac(phi and psi, phi) thin and "E" wide frac(phi and psi, psi) thin and "E"
+  (phi quad psi) / (phi and psi) thin and "I" wide (phi and psi) / phi thin and "E" wide (phi and psi) / psi thin and "E"
 $
 
 $
-frac(phi, phi or psi) thin or "I" wide frac(psi, phi or psi) thin or "I" wide frac(phi or psi quad vec(delim: #none, [phi]^n, dots.v, chi) quad vec(delim: #none, [psi]^n, dots.v, chi), chi) thin or "E"
+  phi / (phi or psi) thin or "I" wide psi / (phi or psi) thin or "I" wide (phi or psi quad vec(delim: #none, [phi]^n, dots.v, chi) quad vec(delim: #none, [psi]^n, dots.v, chi)) / chi thin or "E"
 $
 
 For the conditional and negation:
 
 $
-frac(vec(delim: #none, [phi]^n, dots.v, psi), phi arrow.r psi) thin arrow.r "I" wide frac(phi arrow.r psi quad phi, psi) thin arrow.r "E"
+  (vec(delim: #none, [phi]^n, dots.v, psi)) / (phi arrow.r psi) thin arrow.r "I" wide (phi arrow.r psi quad phi) / psi thin arrow.r "E"
 $
 
 $
-frac(vec(delim: #none, [phi]^n, dots.v, bot), not phi) thin not "I" wide frac(not phi quad phi, bot) thin not "E" wide frac(vec(delim: #none, [not phi]^n, dots.v, bot), phi) thin bot "C"
+  (vec(delim: #none, [phi]^n, dots.v, bot)) / (not phi) thin not "I" wide (not phi quad phi) / bot thin not "E" wide (vec(delim: #none, [not phi]^n, dots.v, bot)) / phi thin bot "C"
 $
 
 The rule $bot "C"$ is the classical absurdity rule: it concludes a positive formula $phi$ while discharging an assumption of its negation. Intuitionistic logic keeps $arrow.r "I"$, $not "I"$ and $not "E"$ but drops $bot "C"$. In $or "E"$ the same formula $chi$ must be derived in both branches, and in $arrow.r "I"$ and $not "I"$ the discharged assumptions are the displayed ones; discharging is permitted but never required, so a rule may be applied even when no matching assumption occurs. Quantifiers extend the system with
 
 $
-frac(phi(a), forall x thin phi(x)) thin forall "I" wide frac(forall x thin phi(x), phi(t)) thin forall "E" wide frac(phi(t), exists x thin phi(x)) thin exists "I" wide frac(exists x thin phi(x) quad vec(delim: #none, [phi(a)]^n, dots.v, chi), chi) thin exists "E",
+  (phi(a)) / (forall x thin phi(x)) thin forall "I" wide (forall x thin phi(x)) / (phi(t)) thin forall "E" wide (phi(t)) / (exists x thin phi(x)) thin exists "I" wide (exists x thin phi(x) quad vec(delim: #none, [phi(a)]^n, dots.v, chi)) / chi thin exists "E",
 $
 
 where $t$ is a closed term and $a$ is an eigenvariable: in $forall "I"$ and $exists "E"$ the constant $a$ must not occur in the conclusion, in the quantifier premise, or in any undischarged assumption.

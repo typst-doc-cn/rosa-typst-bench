@@ -7,66 +7,66 @@ Lagrange's equations treat the $n$ coordinates $q_r$ as unknowns and are of the 
 Given $L(q, dot(q), t)$, define the _canonical momenta_
 
 $
-p_r = frac(partial L, partial dot(q)_r), wide r = 1, dots, n,
+  p_r = (partial L) / (partial dot(q)_r), wide r = 1, dots, n,
 $
 
 and suppose this relation can be inverted to give $dot(q)_r = dot(q)_r(q, p, t)$. The *Hamiltonian* is the Legendre transform
 
 $
-H(q, p, t) = sum_(r=1)^n p_r dot(q)_r - L .
+  H(q, p, t) = sum_(r=1)^n p_r dot(q)_r - L .
 $
 
 Differentiating and using Lagrange's equations in the form $dot(p)_r = partial L slash partial q_r$,
 
 $
-dif H = sum_r ( dot(q)_r dif p_r + p_r dif dot(q)_r ) - sum_r ( frac(partial L, partial q_r) dif q_r + frac(partial L, partial dot(q)_r) dif dot(q)_r ) - frac(partial L, partial t) dif t ,
+  dif H = sum_r ( dot(q)_r dif p_r + p_r dif dot(q)_r ) - sum_r ( (partial L) / (partial q_r) dif q_r + (partial L) / (partial dot(q)_r) dif dot(q)_r ) - (partial L) / (partial t) dif t ,
 $
 
 the $dif dot(q)_r$ terms cancel by the definition of $p_r$, leaving
 
 $
-dif H = sum_r ( dot(q)_r dif p_r - dot(p)_r dif q_r ) - frac(partial L, partial t) dif t .
+  dif H = sum_r ( dot(q)_r dif p_r - dot(p)_r dif q_r ) - (partial L) / (partial t) dif t .
 $
 
 Comparing with $dif H = sum_r (partial H slash partial q_r) dif q_r + (partial H slash partial p_r) dif p_r + (partial H slash partial t) dif t$ gives *Hamilton's canonical equations*
 
 $
-dot(q)_r &= frac(partial H, partial p_r), \
-dot(p)_r &= -frac(partial H, partial q_r), wide r = 1, dots, n,
+  dot(q)_r & = (partial H) / (partial p_r), \
+  dot(p)_r & = -(partial H) / (partial q_r), wide r = 1, dots, n,
 $
 
 together with $partial H slash partial t = -partial L slash partial t$. For a natural system Euler's theorem on homogeneous functions gives $sum_r p_r dot(q)_r = 2T$, so
 
 $
-H = 2T - (T - V) = T + V .
+  H = 2T - (T - V) = T + V .
 $
 
 Along a trajectory,
 
 $
-frac(dif H, dif t) = sum_r ( frac(partial H, partial q_r) dot(q)_r + frac(partial H, partial p_r) dot(p)_r ) + frac(partial H, partial t) = frac(partial H, partial t),
+  (dif H) / (dif t) = sum_r ( (partial H) / (partial q_r) dot(q)_r + (partial H) / (partial p_r) dot(p)_r ) + (partial H) / (partial t) = (partial H) / (partial t),
 $
 
 so $H$ is an integral of the motion whenever it does not depend explicitly on $t$.
 
 == Worked example: the pendulum revisited
 
-For the bob of mass $m$ on a rod of length $l$ we had $L = frac(1, 2) m l^2 dot(theta)^2 + m g l cos theta$. Then $p_theta = m l^2 dot(theta)$, so $dot(theta) = p_theta slash (m l^2)$ and
+For the bob of mass $m$ on a rod of length $l$ we had $L = 1 / 2 m l^2 dot(theta)^2 + m g l cos theta$. Then $p_theta = m l^2 dot(theta)$, so $dot(theta) = p_theta slash (m l^2)$ and
 
 $
-H = p_theta dot(theta) - L = frac(p_theta^2, 2 m l^2) - m g l cos theta .
+  H = p_theta dot(theta) - L = (p_theta^2) / (2 m l^2) - m g l cos theta .
 $
 
 Hamilton's equations read
 
 $
-dot(theta) = frac(p_theta, m l^2), wide dot(p)_theta = -m g l sin theta .
+  dot(theta) = (p_theta) / (m l^2), wide dot(p)_theta = -m g l sin theta .
 $
 
 Eliminating $p_theta$ returns $diaer(theta) + (g slash l) sin theta = 0$. Near $theta = 0$ we may put $cos theta approx 1 - theta^2 slash 2$, giving the oscillator Hamiltonian
 
 $
-H approx frac(p_theta^2, 2 m l^2) + frac(m g l, 2) theta^2 ,
+  H approx (p_theta^2) / (2 m l^2) + (m g l) / 2 theta^2 ,
 $
 
 whose frequency is $omega = sqrt(g slash l)$, as expected.
@@ -76,26 +76,26 @@ whose frequency is $omega = sqrt(g slash l)$, as expected.
 For any two functions $u, v$ of the phase-space variables, the *Poisson bracket* is
 
 $
-{u, v} = sum_(r=1)^n ( frac(partial u, partial q_r) frac(partial v, partial p_r) - frac(partial u, partial p_r) frac(partial v, partial q_r) ).
+  {u, v} = sum_(r=1)^n ( (partial u) / (partial q_r) (partial v) / (partial p_r) - (partial u) / (partial p_r) (partial v) / (partial q_r) ).
 $
 
 It is antisymmetric, bilinear, satisfies the Leibniz rule, and obeys the *Jacobi identity*
 
 $
-{u, {v, w}} + {v, {w, u}} + {w, {u, v}} = 0 .
+  {u, {v, w}} + {v, {w, u}} + {w, {u, v}} = 0 .
 $
 
 The brackets of the coordinates themselves are ${q_i, q_j} = {p_i, p_j} = 0$ and ${q_i, p_j} = delta_(i j)$. For any observable $f(q, p, t)$, the chain rule together with Hamilton's equations gives the equation of motion
 
 $
-frac(dif f, dif t) = {f, H} + frac(partial f, partial t),
+  (dif f) / (dif t) = {f, H} + (partial f) / (partial t),
 $
 
 so $f$ is conserved exactly when ${f, H} = 0$ and $partial f slash partial t = 0$. As an illustration, take a particle in a central potential, $H = (p_x^2 + p_y^2) slash (2m) + V(r)$ with $r^2 = x^2 + y^2$, and $L_z = x p_y - y p_x$. Since $partial L_z slash partial x = p_y$, $partial L_z slash partial y = -p_x$, $partial L_z slash partial p_x = -y$, $partial L_z slash partial p_y = x$,
 
 $
-{L_z, H} = p_y frac(p_x, m) + y thin frac(partial V, partial x) - p_x frac(p_y, m) - x thin frac(partial V, partial y)
-= y V'(r) frac(x, r) - x V'(r) frac(y, r) = 0 .
+  {L_z, H} = p_y (p_x) / m + y thin (partial V) / (partial x) - p_x (p_y) / m - x thin (partial V) / (partial y)
+  = y V'(r) x / r - x V'(r) y / r = 0 .
 $
 
 Hence $dot(L)_z = 0$: angular momentum is conserved, and the proof required no appeal to Newtonian torque. Because the bracket is built only from canonical pairs, the canonical equations retain their form under any substitution that preserves the brackets — the contact transformations of Whittaker's chapter X, which include the time evolutions generated by any Hamiltonian.

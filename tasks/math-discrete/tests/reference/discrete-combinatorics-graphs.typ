@@ -5,13 +5,13 @@ A graph $G = (V, E)$ consists of a finite vertex set $V$ and an edge set $E$; ea
 The first constraint is arithmetic. Counting the two ends of every edge gives the handshake lemma
 
 $
-sum_(v in V) deg(v) = 2 abs(E) .
+  sum_(v in V) deg(v) = 2 abs(E) .
 $
 
-Reducing modulo $2$ shows that the number of vertices of odd degree must be even, so no graph has exactly one odd-degree vertex. The same identity gives $abs(E) = frac(1, 2) sum_v deg(v)$, and since every vertex of the complete graph $K_n$ has degree $n - 1$, we get
+Reducing modulo $2$ shows that the number of vertices of odd degree must be even, so no graph has exactly one odd-degree vertex. The same identity gives $abs(E) = 1 / 2 sum_v deg(v)$, and since every vertex of the complete graph $K_n$ has degree $n - 1$, we get
 
 $
-abs(E(K_n)) = binom(n, 2).
+  abs(E(K_n)) = binom(n, 2).
 $
 
 *Theorem.* Let $G$ be a connected multigraph. Then $G$ has an Euler circuit if and only if every vertex has even degree, and $G$ has an Euler trail that is not a circuit if and only if exactly two vertices have odd degree.

@@ -7,13 +7,13 @@ In Martin-Löf type theory the basic judgment is $a : A$, read "$a$ is an elemen
 The dependent function type $product_(x:A) B(x)$ generalizes $A arrow.r B$: its elements are functions sending each $x : A$ to an element of the type $B(x)$, which may depend on $x$. In a universe $cal(U)_i$ its formation rule is
 
 $
-  frac(Gamma tack A : cal(U)_i wide Gamma\, x : A tack B(x) : cal(U)_i, Gamma tack product_(x:A) B(x) : cal(U)_i)
+  (Gamma tack A : cal(U)_i wide Gamma, x : A tack B(x) : cal(U)_i) / (Gamma tack product_(x:A) B(x) : cal(U)_i)
 $
 
 It is introduced by $lambda$-abstraction and eliminated by application:
 
 $
-  frac(Gamma\, x : A tack b : B(x), Gamma tack lambda x. thin b : product_(x:A) B(x)) wide frac(Gamma tack f : product_(x:A) B(x) wide Gamma tack a : A, Gamma tack f(a) : B(a))
+  (Gamma, x : A tack b : B(x)) / (Gamma tack lambda x. thin b : product_(x:A) B(x)) wide (Gamma tack f : product_(x:A) B(x) wide Gamma tack a : A) / (Gamma tack f(a) : B(a))
 $
 
 The two rules are inverse in the sense of the computation equation $(lambda x. thin b)(a) equiv b[a slash x]$. The ordinary function type is the constant family $A arrow.r B equiv product_(x:A) B$.
@@ -21,7 +21,7 @@ The two rules are inverse in the sense of the computation equation $(lambda x. t
 Dually, the dependent pair type $sum_(x:A) B(x)$ has the same formation rule with $sum$ in place of $product$. It is introduced by pairing and eliminated by projections:
 
 $
-  frac(Gamma tack a : A wide Gamma tack b : B(a), Gamma tack (a, b) : sum_(x:A) B(x)) wide frac(Gamma tack p : sum_(x:A) B(x), Gamma tack sans(upright("pr"))_1(p) : A)
+  (Gamma tack a : A wide Gamma tack b : B(a)) / (Gamma tack (a, b) : sum_(x:A) B(x)) wide (Gamma tack p : sum_(x:A) B(x)) / (Gamma tack sans(upright("pr"))_1(p) : A)
 $
 
 A term $p : sum_(x:A) B(x)$ therefore behaves like an existential witness together with its certificate, and when $B$ is constant the type degenerates to the cartesian product $A times B$.
@@ -41,7 +41,7 @@ The dictionary is exact: $beta$-reduction corresponds to removing a detour in a 
 For a type $A$ and points $x, y : A$ there is an identity type $x attach(=, br: A) y$, whose unique constructor is reflexivity:
 
 $
-  frac(Gamma tack a : A, Gamma tack sans(upright("refl"))_a : a attach(=, br: A) a) wide frac(vec(delim: #none, Gamma\, thin x : A\, thin y : A\, thin p : x attach(=, br: A) y tack C(x, y, p), Gamma\, thin z : A tack c : C(z, z, sans(upright("refl"))_z)), Gamma\, thin x : A\, thin y : A\, thin p : x attach(=, br: A) y tack sans(upright("ind"))_(attach(=, br: A))(c; thin x, y, p) : C(x, y, p))
+  (Gamma tack a : A) / (Gamma tack sans(upright("refl"))_a : a attach(=, br: A) a) wide (vec(delim: #none, Gamma\, thin x : A\, thin y : A\, thin p : x attach(=, br: A) y tack C(x, y, p), Gamma\, thin z : A tack c : C(z, z, sans(upright("refl"))_z))) / (Gamma, thin x : A, thin y : A, thin p : x attach(=, br: A) y tack sans(upright("ind"))_(attach(=, br: A))(c; thin x, y, p) : C(x, y, p))
 $
 
 The eliminator, called $J$ or path induction, says that to prove a family $C$ of statements about arbitrary identifications it suffices to handle the reflexive case. As a one-line derivation, symmetry of identity is obtained by taking $C(x, y, p) equiv (y attach(=, br: A) x)$ and $c(z) equiv sans(upright("refl"))_z$; then $sans(upright("ind"))_(attach(=, br: A))(c; x, y, p) : y attach(=, br: A) x$ with computation rule $sans(upright("ind"))_(attach(=, br: A))(c; z, z, sans(upright("refl"))_z) equiv c(z)$.
