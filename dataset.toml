@@ -54,7 +54,7 @@ digest = "sha256:4819a1f499a4b1deed1fb8a8e241e32578d7587bf615fe37c80f79735a4360d
 
 [[tasks]]
 name = "asobisoft/math-logic"
-digest = "sha256:02edb5e4ecd1924fc7ddd837cd42d301c60c837ec0c8365e48675a0b1816465b"
+digest = "sha256:d2fe782dcd1de39ad84bec2a9f5be41257eb6038ab3433a598f03c8605a65286"
 
 [[tasks]]
 name = "asobisoft/math-mechanics"
@@ -66,7 +66,7 @@ digest = "sha256:7ecab769b149b4c703f0dd930bb409efebdb58923004739fb31150b3838d6f6
 
 [[tasks]]
 name = "asobisoft/math-quantum"
-digest = "sha256:1403414f8454baeef292fcc9db023662b28c7b08abceb47b09d14be5842b869c"
+digest = "sha256:7d65903866217ec8f64092c436a76554b1a873fb9a709dd5bf1f3a3661e0a155"
 
 [[tasks]]
 name = "asobisoft/math-thermal"

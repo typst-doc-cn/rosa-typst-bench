@@ -9,7 +9,7 @@ $
 where $U(t) = e^(-i hat(H) t \/ planck)$ moves the state along its dynamical trajectory and $W_X$ maps that state into the position representation. The two symbols in $psi(x, t)$ therefore enter through different constructions: $t$ is the parameter of time evolution, while $x$ labels the outcomes of the position observable. The wavefunction itself evolves by the Schrödinger equation
 
 $
-  i planck thin partial / (partial t) psi(x, t) = hat(H) thin psi(x, t), quad quad hat(H) = - (planck^2) / (2m) (partial^2) / (partial x^2) + V(x),
+  i planck thin partial / (partial t) psi(x, t) = hat(H) thin psi(x, t), wide hat(H) = - (planck^2) / (2m) (partial^2) / (partial x^2) + V(x),
 $
 
 whose right-hand side is the energy operator in the position representation.
@@ -19,13 +19,13 @@ whose right-hand side is the energy operator in the position representation.
 The physical content of the wavefunction is the probability density
 
 $
-  rho(x, t) = abs(psi(x, t))^2, quad quad op("Pr")(a lt.eq X lt.eq b) = integral_a^b abs(psi(x, t))^2 thin d x ,
+  rho(x, t) = abs(psi(x, t))^2, wide op("Pr")(a lt.eq X lt.eq b) = integral_a^b abs(psi(x, t))^2 thin d x ,
 $
 
 so that a normalized state satisfies $integral_(-infinity)^(infinity) abs(psi)^2 thin d x = 1$. The delta-function normalization of position eigenstates is best understood as the continuum limit of a finite grid. With cells of width $Delta x$ and orthonormal grid states $lr(|j chevron.r)$,
 
 $
-  lr(|x_j chevron.r)_c = (lr(|j chevron.r)) / (sqrt(Delta x)), quad quad attach(lr(chevron.l x_j mid(|) x_k chevron.r), bl: c, br: c) = (delta_(j k)) / (Delta x), quad quad sum_j Delta x thin lr(|x_j chevron.r)_c thin attach(lr(chevron.l x_j|), bl: c) = 𝕀.
+  lr(|x_j chevron.r)_c = (lr(|j chevron.r)) / (sqrt(Delta x)), wide attach(lr(chevron.l x_j mid(|) x_k chevron.r), bl: c, br: c) = (delta_(j k)) / (Delta x), wide sum_j Delta x thin lr(|x_j chevron.r)_c thin attach(lr(chevron.l x_j|), bl: c) = 𝕀.
 $
 
 As $Delta x arrow.r 0$ this becomes $lr(chevron.l x mid(|) x' chevron.r) = delta(x - x')$ and $integral d x thin lr(|x#h(0pt)mid(chevron.r#h(0pt)chevron.l)#h(0pt)x|) = 𝕀$, hence $lr(|psi chevron.r) = integral d x thin psi(x) thin lr(|x chevron.r)$. The factor $Delta x^(-1\/2)$ is exactly what keeps probabilities finite under refinement.
@@ -43,7 +43,7 @@ In particular the momentum operator is $hat(p) = -i planck thin partial_x$, and 
 Probability conservation follows directly from the Schrödinger equation. Differentiating $rho = psi^* psi$ and inserting $i planck thin partial_t psi = - (planck^2) / (2m) psi'' + V psi$ together with its complex conjugate gives
 
 $
-  partial_t rho = (i planck) / (2m) (psi^* psi'' - psi thin psi^(* prime prime)) = - thin partial_x j, quad quad j(x, t) = planck / m thin op("Im")(psi^* partial_x psi).
+  partial_t rho = (i planck) / (2m) (psi^* psi'' - psi thin psi^(* prime prime)) = - thin partial_x j, wide j(x, t) = planck / m thin op("Im")(psi^* partial_x psi).
 $
 
 Thus $dif / (dif t) integral_a^b rho dif x = j(a, t) - j(b, t)$: probability flows across the endpoints only through the current $j$, and for a state vanishing at infinity the total probability is constant in time.

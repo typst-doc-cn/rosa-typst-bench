@@ -31,7 +31,7 @@ A term $p : sum_(x:A) B(x)$ therefore behaves like an existential witness togeth
 Under the Curry–Howard correspondence, a proposition is a type and a proof of it is an element of that type. Conjunction is the product $A times B$, disjunction the coproduct $A + B$, implication the function type $A arrow.r B$, truth the unit type $bold(upright(1))$, and falsehood the empty type $bold(upright(0))$. Quantifiers become the dependent types above:
 
 $
-  forall x colon A. B(x) arrow.squiggly product_(x:A) B(x), quad quad exists x colon A. B(x) arrow.squiggly sum_(x:A) B(x).
+  forall x colon A. B(x) arrow.squiggly product_(x:A) B(x), wide exists x colon A. B(x) arrow.squiggly sum_(x:A) B(x).
 $
 
 The dictionary is exact: $beta$-reduction corresponds to removing a detour in a natural-deduction proof, so type checking verifies proofs.
