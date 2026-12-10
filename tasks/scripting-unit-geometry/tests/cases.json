@@ -1,0 +1,393 @@
+{
+  "cases": [
+    {
+      "label": "rl-abs-pt",
+      "kind": "length",
+      "call": "resolve-length(24pt)",
+      "expected_pt": 24.0
+    },
+    {
+      "label": "rl-abs-cm",
+      "kind": "length",
+      "call": "resolve-length(2.5cm)",
+      "expected_pt": 70.86614173228347
+    },
+    {
+      "label": "rl-abs-mm",
+      "kind": "length",
+      "call": "resolve-length(25.4mm)",
+      "expected_pt": 72.0
+    },
+    {
+      "label": "rl-abs-in",
+      "kind": "length",
+      "call": "resolve-length(1.5in)",
+      "expected_pt": 108.0
+    },
+    {
+      "label": "rl-pure-em-default",
+      "kind": "length",
+      "call": "resolve-length(2em)",
+      "expected_pt": 24.0
+    },
+    {
+      "label": "rl-pure-em-custom",
+      "kind": "length",
+      "call": "resolve-length(1.5em, font-size: 16pt)",
+      "expected_pt": 24.0
+    },
+    {
+      "label": "rl-mixed-abs-em",
+      "kind": "length",
+      "call": "resolve-length(1cm + 2em, font-size: 10pt)",
+      "expected_pt": 48.346456692913385
+    },
+    {
+      "label": "rl-pure-ratio-default",
+      "kind": "length",
+      "call": "resolve-length(35%)",
+      "expected_pt": 35.0
+    },
+    {
+      "label": "rl-pure-ratio-custom-unit",
+      "kind": "length",
+      "call": "resolve-length(25%, base: 2in)",
+      "expected_pt": 36.0
+    },
+    {
+      "label": "rl-relative-all-three",
+      "kind": "length",
+      "call": "resolve-length(50% + 10mm + 1.5em, base: 200pt, font-size: 10pt)",
+      "expected_pt": 143.3464566929134
+    },
+    {
+      "label": "rl-negative-mixed",
+      "kind": "length",
+      "call": "resolve-length(-25% + 10pt - 2em, base: 80pt, font-size: 11pt)",
+      "expected_pt": -32.0
+    },
+    {
+      "label": "rl-zero-base-and-zero-spec",
+      "kind": "length",
+      "call": "resolve-length(0pt, base: 0pt, font-size: 14pt)",
+      "expected_pt": 0.0
+    },
+    {
+      "label": "rl-ratio-with-zero-base",
+      "kind": "length",
+      "call": "resolve-length(50% + 1em, base: 0pt, font-size: 14pt)",
+      "expected_pt": 14.0
+    },
+    {
+      "label": "rl-panic-int",
+      "kind": "panic",
+      "call": "resolve-length(10)",
+      "panic": "Invalid input"
+    },
+    {
+      "label": "rl-panic-str",
+      "kind": "panic",
+      "call": "resolve-length(\"10pt\")",
+      "panic": "Invalid input"
+    },
+    {
+      "label": "rl-panic-fraction",
+      "kind": "panic",
+      "call": "resolve-length(1fr)",
+      "panic": "Invalid input"
+    },
+    {
+      "label": "rl-panic-base-em",
+      "kind": "panic",
+      "call": "resolve-length(50%, base: 2em)",
+      "panic": "Invalid input"
+    },
+    {
+      "label": "rl-panic-base-mixed-em",
+      "kind": "panic",
+      "call": "resolve-length(50%, base: 10pt + 1em)",
+      "panic": "Invalid input"
+    },
+    {
+      "label": "rl-panic-base-negative",
+      "kind": "panic",
+      "call": "resolve-length(50%, base: -10pt)",
+      "panic": "Invalid input"
+    },
+    {
+      "label": "rl-panic-font-zero",
+      "kind": "panic",
+      "call": "resolve-length(1em, font-size: 0pt)",
+      "panic": "Invalid input"
+    },
+    {
+      "label": "rl-panic-font-em",
+      "kind": "panic",
+      "call": "resolve-length(1em, font-size: 2em)",
+      "panic": "Invalid input"
+    },
+    {
+      "label": "na-zero",
+      "kind": "angle",
+      "call": "normalize-angle(0deg)",
+      "expected_deg": 0.0,
+      "range": "[0,360)"
+    },
+    {
+      "label": "na-simple",
+      "kind": "angle",
+      "call": "normalize-angle(45deg)",
+      "expected_deg": 45.0,
+      "range": "[0,360)"
+    },
+    {
+      "label": "na-exact-360",
+      "kind": "angle",
+      "call": "normalize-angle(360deg)",
+      "expected_deg": 0.0,
+      "range": "[0,360)"
+    },
+    {
+      "label": "na-multi-turn-pos",
+      "kind": "angle",
+      "call": "normalize-angle(810deg)",
+      "expected_deg": 90.0,
+      "range": "[0,360)"
+    },
+    {
+      "label": "na-neg-small",
+      "kind": "angle",
+      "call": "normalize-angle(-30deg)",
+      "expected_deg": 330.0,
+      "range": "[0,360)"
+    },
+    {
+      "label": "na-neg-exact-360",
+      "kind": "angle",
+      "call": "normalize-angle(-360deg)",
+      "expected_deg": 0.0,
+      "range": "[0,360)"
+    },
+    {
+      "label": "na-neg-multi-turn",
+      "kind": "angle",
+      "call": "normalize-angle(-750deg)",
+      "expected_deg": 330.0,
+      "range": "[0,360)"
+    },
+    {
+      "label": "na-rad-pos",
+      "kind": "angle",
+      "call": "normalize-angle(3 * calc.pi * 1rad)",
+      "expected_deg": 180.0,
+      "range": "[0,360)"
+    },
+    {
+      "label": "na-rad-neg",
+      "kind": "angle",
+      "call": "normalize-angle(-calc.pi / 2 * 1rad)",
+      "expected_deg": 270.0,
+      "range": "[0,360)"
+    },
+    {
+      "label": "na-signed-pos-180",
+      "kind": "angle",
+      "call": "normalize-angle(180deg, signed: true)",
+      "expected_deg": 180.0,
+      "range": "(-180,180]"
+    },
+    {
+      "label": "na-signed-neg-180",
+      "kind": "angle",
+      "call": "normalize-angle(-180deg, signed: true)",
+      "expected_deg": 180.0,
+      "range": "(-180,180]"
+    },
+    {
+      "label": "na-signed-270",
+      "kind": "angle",
+      "call": "normalize-angle(270deg, signed: true)",
+      "expected_deg": -90.0,
+      "range": "(-180,180]"
+    },
+    {
+      "label": "na-signed-rad-neg-540",
+      "kind": "angle",
+      "call": "normalize-angle(-3 * calc.pi * 1rad, signed: true)",
+      "expected_deg": 180.0,
+      "range": "(-180,180]"
+    },
+    {
+      "label": "na-signed-zero",
+      "kind": "angle",
+      "call": "normalize-angle(720deg, signed: true)",
+      "expected_deg": 0.0,
+      "range": "(-180,180]"
+    },
+    {
+      "label": "na-panic-number",
+      "kind": "panic",
+      "call": "normalize-angle(90)",
+      "panic": "Invalid input"
+    },
+    {
+      "label": "na-panic-length",
+      "kind": "panic",
+      "call": "normalize-angle(10pt)",
+      "panic": "Invalid input"
+    },
+    {
+      "label": "na-panic-signed-type",
+      "kind": "panic",
+      "call": "normalize-angle(45deg, signed: 1)",
+      "panic": "Invalid input"
+    },
+    {
+      "label": "p2c-zero-r",
+      "kind": "cartesian",
+      "call": "polar-to-cartesian(0pt, 123deg)",
+      "expected_x_pt": 0.0,
+      "expected_y_pt": 0.0
+    },
+    {
+      "label": "p2c-axis-0",
+      "kind": "cartesian",
+      "call": "polar-to-cartesian(1in, 0deg)",
+      "expected_x_pt": 72.0,
+      "expected_y_pt": 0.0
+    },
+    {
+      "label": "p2c-axis-90",
+      "kind": "cartesian",
+      "call": "polar-to-cartesian(25.4mm, 90deg)",
+      "expected_x_pt": 0.0,
+      "expected_y_pt": 72.0
+    },
+    {
+      "label": "p2c-30deg",
+      "kind": "cartesian",
+      "call": "polar-to-cartesian(100pt, 30deg)",
+      "expected_x_pt": 86.60254037844388,
+      "expected_y_pt": 49.99999999999999
+    },
+    {
+      "label": "p2c-rad-q3",
+      "kind": "cartesian",
+      "call": "polar-to-cartesian(4cm, 5 * calc.pi / 4 * 1rad)",
+      "expected_x_pt": -80.17588700067942,
+      "expected_y_pt": -80.1758870006794
+    },
+    {
+      "label": "p2c-neg-angle",
+      "kind": "cartesian",
+      "call": "polar-to-cartesian(60pt, -60deg)",
+      "expected_x_pt": 30.000000000000007,
+      "expected_y_pt": -51.96152422706631
+    },
+    {
+      "label": "p2c-panic-neg-r",
+      "kind": "panic",
+      "call": "polar-to-cartesian(-5pt, 0deg)",
+      "panic": "Invalid input"
+    },
+    {
+      "label": "p2c-panic-em-r",
+      "kind": "panic",
+      "call": "polar-to-cartesian(2em, 45deg)",
+      "panic": "Invalid input"
+    },
+    {
+      "label": "p2c-panic-mixed-em-r",
+      "kind": "panic",
+      "call": "polar-to-cartesian(10pt + 1em, 45deg)",
+      "panic": "Invalid input"
+    },
+    {
+      "label": "p2c-panic-bad-theta",
+      "kind": "panic",
+      "call": "polar-to-cartesian(10pt, 45)",
+      "panic": "Invalid input"
+    },
+    {
+      "label": "c2p-origin",
+      "kind": "polar",
+      "call": "cartesian-to-polar(0pt, 0cm)",
+      "expected_r_pt": 0.0,
+      "expected_theta_deg": 0.0
+    },
+    {
+      "label": "c2p-pos-x",
+      "kind": "polar",
+      "call": "cartesian-to-polar(2in, 0pt)",
+      "expected_r_pt": 144.0,
+      "expected_theta_deg": 0.0
+    },
+    {
+      "label": "c2p-pos-y",
+      "kind": "polar",
+      "call": "cartesian-to-polar(0pt, 3cm)",
+      "expected_r_pt": 85.03937007874015,
+      "expected_theta_deg": 90.0
+    },
+    {
+      "label": "c2p-neg-x",
+      "kind": "polar",
+      "call": "cartesian-to-polar(-50pt, 0pt)",
+      "expected_r_pt": 50.0,
+      "expected_theta_deg": 180.0
+    },
+    {
+      "label": "c2p-neg-y",
+      "kind": "polar",
+      "call": "cartesian-to-polar(0pt, -50pt)",
+      "expected_r_pt": 50.0,
+      "expected_theta_deg": 270.0
+    },
+    {
+      "label": "c2p-mixed-units-345",
+      "kind": "polar",
+      "call": "cartesian-to-polar(3cm, 40mm)",
+      "expected_r_pt": 141.73228346456693,
+      "expected_theta_deg": 53.13010235415599
+    },
+    {
+      "label": "c2p-q2",
+      "kind": "polar",
+      "call": "cartesian-to-polar(-10pt, 10pt)",
+      "expected_r_pt": 14.142135623730951,
+      "expected_theta_deg": 135.0
+    },
+    {
+      "label": "c2p-q3",
+      "kind": "polar",
+      "call": "cartesian-to-polar(-30pt, -40pt)",
+      "expected_r_pt": 50.0,
+      "expected_theta_deg": 233.13010235415598
+    },
+    {
+      "label": "c2p-q4",
+      "kind": "polar",
+      "call": "cartesian-to-polar(1in, -25.4mm)",
+      "expected_r_pt": 101.82337649086284,
+      "expected_theta_deg": 315.0
+    },
+    {
+      "label": "c2p-panic-em-x",
+      "kind": "panic",
+      "call": "cartesian-to-polar(1em, 10pt)",
+      "panic": "Invalid input"
+    },
+    {
+      "label": "c2p-panic-mixed-em-y",
+      "kind": "panic",
+      "call": "cartesian-to-polar(10pt, 5pt + 1em)",
+      "panic": "Invalid input"
+    },
+    {
+      "label": "c2p-panic-num",
+      "kind": "panic",
+      "call": "cartesian-to-polar(3, 4)",
+      "panic": "Invalid input"
+    }
+  ]
+}

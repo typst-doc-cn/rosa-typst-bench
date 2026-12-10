@@ -96,3 +96,7 @@ digest = "sha256:c6515f2df2d91c8a4a5eac32655206423ba905a4eb3e7509f61602943b2084d
 name = "asobisoft/scripting-release-notes"
 digest = "sha256:76b492619af4439fb332aad34e8d619c82cf49301aa748894178655d98c0e597"
 
+[[tasks]]
+name = "asobisoft/scripting-unit-geometry"
+digest = "sha256:056356832d2e6d8832e09cd4ad3d09a12fd312ff35084f64baec019872e4ba29"
+
